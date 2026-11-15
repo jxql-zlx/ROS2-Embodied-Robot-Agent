@@ -48,7 +48,7 @@ python3 "$SCRIPTS_DIR/wait_fresh_vision.py" \
   || { echo 'FAIL: no verified fresh camera timestamp'; tail -60 /tmp/vision_node.log; exit 1; }
 
 echo ">> grabbing one detection message ..."
-python3 - <<'PY'
+python3 - <<'PY' || { status=$?; echo 'FAIL: detection message verification failed'; exit "$status"; }
 import json
 import rclpy
 from rclpy.node import Node
