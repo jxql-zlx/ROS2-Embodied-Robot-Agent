@@ -15,7 +15,7 @@ class TestVisionSmokeExit(unittest.TestCase):
         marker = 'echo ">> grabbing one detection message ..."'
         self.assertEqual(source.count(marker), 1)
         check = source.split(marker, 1)[1]
-        script = 'set -uo pipefail\npython3() { return "$CHECK_STATUS"; }\n' + check
+        script = 'set -uo pipefail\ncleanup() { return 0; }\npython3() { return "$CHECK_STATUS"; }\n' + check
         environment = dict(os.environ, CHECK_STATUS=str(status))
         environment.pop("BASH_ENV", None)
         return subprocess.run(
